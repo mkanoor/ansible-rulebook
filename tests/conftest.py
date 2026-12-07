@@ -134,3 +134,14 @@ def pytest_configure(config):
     # Do not use cowsay, even if available, otherwise the output will not be
     # matched anymore
     os.environ["ANSIBLE_NOCOWS"] = "1"
+
+    dsa_filter = "ignore:DSA is deprecated:UserWarning"
+    entries = [
+        e.strip()
+        for e in os.environ.get("PYTHONWARNINGS", "").split(",")
+        if e.strip()
+    ]
+
+    if not entries or entries[-1] != dsa_filter:
+        entries.append(dsa_filter)
+        os.environ["PYTHONWARNINGS"] = ",".join(entries)
